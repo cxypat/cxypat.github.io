@@ -1,5 +1,5 @@
 (() => {
-  const STORAGE_KEY = "sunflower_gift_draft_v1";
+  const STORAGE_KEY = "sunflower_gift_draft_v2";
 
   const clone = (obj) => JSON.parse(JSON.stringify(obj));
 
@@ -14,9 +14,6 @@
           ...clone(defaultConfig),
           ...parsed,
           hero: { ...defaultConfig.hero, ...(parsed.hero || {}) },
-          editorial: { ...defaultConfig.editorial, ...(parsed.editorial || {}) },
-          firstQuote: { ...defaultConfig.firstQuote, ...(parsed.firstQuote || {}) },
-          interlude: { ...defaultConfig.interlude, ...(parsed.interlude || {}) },
           letter: { ...defaultConfig.letter, ...(parsed.letter || {}) },
           photos: Array.isArray(parsed.photos) ? parsed.photos : clone(defaultConfig.photos),
         };
@@ -72,36 +69,6 @@
     if (el("hero-scroll-hint")) el("hero-scroll-hint").textContent = state.hero.scrollHint || "scroll gently downward";
 
     renderPhotos();
-
-    if (el("first-quote-text")) el("first-quote-text").textContent = state.firstQuote.text || "";
-    if (el("first-quote-note")) el("first-quote-note").textContent = state.firstQuote.note || "";
-
-    if (el("editorial-eyebrow")) el("editorial-eyebrow").textContent = state.editorial.eyebrow || "";
-    if (el("editorial-heading")) el("editorial-heading").textContent = state.editorial.heading || "";
-    if (el("editorial-intro")) el("editorial-intro").textContent = state.editorial.intro || "";
-
-    const notesList = el("notes-list");
-    if (notesList) {
-      notesList.innerHTML = "";
-      (state.editorial.notes || []).forEach((note) => {
-        const card = document.createElement("article");
-        card.className = "note-item reveal";
-        const heading = document.createElement("h3");
-        heading.className = "note-item__title";
-        const num = document.createElement("span");
-        num.className = "note-item__number";
-        num.textContent = note.number || "";
-        heading.append(num, document.createTextNode(note.title || ""));
-        const body = document.createElement("p");
-        body.className = "note-item__body";
-        body.textContent = note.body || "";
-        card.append(heading, body);
-        notesList.appendChild(card);
-      });
-    }
-
-    if (el("interlude-eyebrow")) el("interlude-eyebrow").textContent = state.interlude.eyebrow || "";
-    if (el("interlude-text")) el("interlude-text").textContent = state.interlude.text || "";
 
     if (el("envelope-label")) el("envelope-label").textContent = state.letter.envelopeLabel || "For You";
     if (el("envelope-sublabel")) el("envelope-sublabel").textContent = state.letter.envelopeSublabel || "tap the sunflower seal to open";
@@ -690,6 +657,7 @@ window.GIFT_CONFIG = ${JSON.stringify(state, null, 2)};
     });
 
     const params = new URLSearchParams(window.location.search);
+    if (params.get("edit") !== "1") el("edit-toggle-btn")?.remove();
     if (params.get("edit") === "1") {
       openEditor();
     }

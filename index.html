@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>cxypat — Website</title>
+    <meta
+      name="description"
+      content="Personal website hosted on GitHub Pages."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">cxypat</a>
+      <button
+        id="theme-toggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Toggle color theme"
+      >
+        Theme
+      </button>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Live on GitHub Pages</p>
+        <h1>Your website is up and running.</h1>
+        <p class="lead">
+          Edit <code>index.html</code>, <code>styles.css</code>, and
+          <code>script.js</code>, then push to <code>main</code> to update this
+          site automatically.
+        </p>
+        <div class="actions">
+          <a
+            class="button primary"
+            href="https://github.com/cxypat/cxypat.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View Repository
+          </a>
+          <a class="button secondary" href="#next-steps">Next Steps</a>
+        </div>
+      </section>
+
+      <section id="next-steps" class="cards">
+        <article class="card">
+          <h2>Customize</h2>
+          <p>
+            Replace the content in <code>index.html</code> and tweak colors or
+            typography in <code>styles.css</code>.
+          </p>
+        </article>
+        <article class="card">
+          <h2>Push Changes</h2>
+          <p>
+            Every push to the <code>main</code> branch triggers an automatic
+            deploy via GitHub Actions.
+          </p>
+        </article>
+        <article class="card">
+          <h2>Share Your Link</h2>
+          <p>
+            Anyone can visit your site at
+            <a href="https://cxypat.github.io/">cxypat.github.io</a>.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year"></span> cxypat</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

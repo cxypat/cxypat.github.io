@@ -1548,3 +1548,14 @@ body {
     transform: none !important;
   }
 }
+
+/* Lock screen */
+.lock { position: fixed; inset: 0; z-index: 9999; display: flex; overflow: auto; padding: 1.5rem; background: radial-gradient(circle at top, #fff6cf, #fdf8ec 70%); }
+.lock__card { margin: auto; width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 0.75rem; text-align: center; padding: 2rem 1.5rem; background: #fffdf6; color: #4e3219; border-radius: 20px; box-shadow: 0 16px 40px rgba(120, 85, 20, 0.18); font-family: "DM Sans", sans-serif; }
+.lock__icon { font-size: 2.4rem; }
+.lock h2 { font-family: "Cormorant Garamond", serif; font-size: 1.8rem; }
+.lock input, .lock button { font: inherit; font-size: 1rem; padding: 0.75rem 1rem; border-radius: 999px; border: 1px solid #e5cf8f; text-align: center; }
+.lock input { background: #fff; color: #4e3219; }
+.lock button { background: #ebb328; color: #3d2812; border: 0; cursor: pointer; }
+.lock__error { min-height: 1.4em; color: #a4501f; }
+.lock__card > * { margin: 0; }

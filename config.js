@@ -7,7 +7,7 @@ window.GIFT_CONFIG = {
   "pageTitle": "For You — A Little Collection of Sunshine",
   "metaDescription": "A sunflower-themed photo keepsake and handwritten letter made just for you.",
   "hero": {
-    "eyebrow": "2026",
+    "eyebrow": "Happy New Year!",
     "title": "Memories",
     "subtitle": "Every favorite photo, all happy, fun and cherishable memories from this year.",
     "scrollHint": "scroll gently downward"

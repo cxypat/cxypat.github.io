@@ -1556,3 +1556,4 @@ body {
 .lock h2 { font-family: "Cormorant Garamond", serif; font-size: 1.8rem; }
 .lock__card > * { margin: 0; }
 .lock__count { font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+#hero-eyebrow { font-size: 1.25rem; }

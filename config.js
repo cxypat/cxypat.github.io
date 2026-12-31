@@ -4,10 +4,6 @@
  * to preview new photos, captions, and letter text, then download this file.
  */
 window.GIFT_CONFIG = {
-  "lock": {
-    "name": "Aya",
-    "password": "2007-02-11"
-  },
   "pageTitle": "For You — A Little Collection of Sunshine",
   "metaDescription": "A sunflower-themed photo keepsake and handwritten letter made just for you.",
   "hero": {

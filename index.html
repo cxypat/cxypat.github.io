@@ -3,77 +3,464 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cxypat — Website</title>
+    <title>For You — A Little Collection of Sunshine</title>
     <meta
       name="description"
-      content="Personal website hosted on GitHub Pages."
+      content="A sunflower-themed photo keepsake and handwritten letter made just for you."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FDF8EC'/%3E%3Cg fill='%23EBB328'%3E%3Ccircle cx='32' cy='15' r='8'/%3E%3Ccircle cx='32' cy='49' r='8'/%3E%3Ccircle cx='15' cy='32' r='8'/%3E%3Ccircle cx='49' cy='32' r='8'/%3E%3Ccircle cx='20' cy='20' r='8'/%3E%3Ccircle cx='44' cy='20' r='8'/%3E%3Ccircle cx='20' cy='44' r='8'/%3E%3Ccircle cx='44' cy='44' r='8'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='11' fill='%235B3A1E'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="./">cxypat</a>
-      <button
-        id="theme-toggle"
-        class="theme-toggle"
-        type="button"
-        aria-label="Toggle color theme"
-      >
-        Theme
-      </button>
-    </header>
+    <!-- Subtle warm paper texture overlay -->
+    <div class="paper-grain" aria-hidden="true"></div>
 
-    <main class="container">
-      <section class="hero">
-        <p class="eyebrow">Live on GitHub Pages</p>
-        <h1>Your website is up and running.</h1>
-        <p class="lead">
-          Edit <code>index.html</code>, <code>styles.css</code>, and
-          <code>script.js</code>, then push to <code>main</code> to update this
-          site automatically.
-        </p>
-        <div class="actions">
-          <a
-            class="button primary"
-            href="https://github.com/cxypat/cxypat.github.io"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View Repository
-          </a>
-          <a class="button secondary" href="#next-steps">Next Steps</a>
+    <!-- Ambient drifting golden pollen specks -->
+    <div class="sun-dust" id="sun-dust" aria-hidden="true"></div>
+
+    <!-- Delicate vertical scroll stem progress (desktop) -->
+    <aside class="scroll-stem" aria-hidden="true">
+      <div class="scroll-stem__track">
+        <div class="scroll-stem__fill" id="scroll-stem-fill"></div>
+        <div class="scroll-stem__bloom" id="scroll-stem-bloom">
+          <svg viewBox="0 0 36 36" width="24" height="24" fill="none">
+            <g fill="#E5AE2A">
+              <ellipse cx="18" cy="6" rx="3.4" ry="5.5" />
+              <ellipse cx="18" cy="30" rx="3.4" ry="5.5" />
+              <ellipse cx="6" cy="18" rx="5.5" ry="3.4" />
+              <ellipse cx="30" cy="18" rx="5.5" ry="3.4" />
+              <ellipse cx="9.5" cy="9.5" rx="3.4" ry="5.5" transform="rotate(-45 9.5 9.5)" />
+              <ellipse cx="26.5" cy="26.5" rx="3.4" ry="5.5" transform="rotate(-45 26.5 26.5)" />
+              <ellipse cx="26.5" cy="9.5" rx="3.4" ry="5.5" transform="rotate(45 26.5 9.5)" />
+              <ellipse cx="9.5" cy="26.5" rx="3.4" ry="5.5" transform="rotate(45 9.5 26.5)" />
+            </g>
+            <circle cx="18" cy="18" r="5.6" fill="#4E3219" />
+            <circle cx="18" cy="18" r="3" fill="#704923" opacity="0.7" />
+          </svg>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Discreet Edit Studio toggle button (stays quiet for gift recipients) -->
+    <button
+      type="button"
+      id="edit-toggle-btn"
+      class="edit-fab"
+      aria-label="Edit photos and letter"
+      title="Edit photos &amp; text"
+    >
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h9" />
+        <path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z" />
+      </svg>
+      <span>Edit</span>
+    </button>
+
+    <main id="top">
+      <!-- ==================== TOP: HERO + PHOTO COMPILATION ==================== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <!-- Soft corner watercolor botanical accents -->
+        <img
+          src="images/sunflower-stem.png"
+          alt=""
+          class="hero__flora hero__flora--left"
+          aria-hidden="true"
+        />
+        <img
+          src="images/sunflower-stem.png"
+          alt=""
+          class="hero__flora hero__flora--right"
+          aria-hidden="true"
+        />
+
+        <div class="hero__inner">
+          <div class="hero__sun-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="44" height="44" fill="none">
+              <g fill="#E3AA26" opacity="0.95">
+                <ellipse cx="24" cy="7" rx="3.4" ry="7" />
+                <ellipse cx="24" cy="41" rx="3.4" ry="7" />
+                <ellipse cx="7" cy="24" rx="7" ry="3.4" />
+                <ellipse cx="41" cy="24" rx="7" ry="3.4" />
+                <ellipse cx="12" cy="12" rx="3.2" ry="6.6" transform="rotate(-45 12 12)" />
+                <ellipse cx="36" cy="36" rx="3.2" ry="6.6" transform="rotate(-45 36 36)" />
+                <ellipse cx="36" cy="12" rx="3.2" ry="6.6" transform="rotate(45 36 12)" />
+                <ellipse cx="12" cy="36" rx="3.2" ry="6.6" transform="rotate(45 12 36)" />
+              </g>
+              <circle cx="24" cy="24" r="7.4" fill="#4B3018" />
+              <circle cx="24" cy="24" r="4.8" fill="#6E4721" opacity="0.7" />
+              <circle cx="22.5" cy="22.5" r="1.2" fill="#D49A28" opacity="0.6" />
+            </svg>
+          </div>
+
+          <p class="eyebrow" id="hero-eyebrow"></p>
+          <h1 class="hero__title" id="hero-title"></h1>
+          <p class="hero__subtitle" id="hero-subtitle"></p>
+        </div>
+
+        <!-- Polaroid Photo Compilation right at the top -->
+        <div class="gallery-wrap">
+          <div
+            class="photo-collage"
+            id="photo-collage"
+            role="list"
+            aria-label="Photo compilation"
+          ></div>
+        </div>
+
+        <a href="#sun-story" class="scroll-cue">
+          <span id="hero-scroll-hint">scroll gently downward</span>
+          <svg viewBox="0 0 24 32" width="18" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v26" />
+            <path d="m6 22 6 6 6-6" />
+          </svg>
+        </a>
+      </section>
+
+      <!-- ==================== DESIGN JOURNEY: QUOTE RIBBON ==================== -->
+      <section class="quote-band" id="sun-story" aria-label="Golden hour reflection">
+        <div class="scallop-divider" aria-hidden="true">
+          <svg viewBox="0 0 600 44" preserveAspectRatio="none">
+            <path
+              d="M0 24 Q75 4 150 24 T300 24 T450 24 T600 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-dasharray="4 6"
+            />
+          </svg>
+        </div>
+
+        <div class="quote-band__inner reveal">
+          <span class="quote-band__mark" aria-hidden="true">&ldquo;</span>
+          <blockquote class="quote-band__text" id="first-quote-text"></blockquote>
+          <p class="quote-band__note" id="first-quote-note"></p>
+        </div>
+
+        <!-- Delicate botanical stem divider -->
+        <div class="botanical-divider reveal" aria-hidden="true">
+          <span class="botanical-divider__line"></span>
+          <svg viewBox="0 0 64 32" width="52" height="26" fill="none">
+            <path d="M4 16 C18 16, 20 16, 28 16" stroke="#7D8C50" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M36 16 C44 16, 46 16, 60 16" stroke="#7D8C50" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M16 16 C14 10, 10 8, 7 10 C9 13, 12 16, 16 16Z" fill="#92A164" opacity="0.85" />
+            <path d="M48 16 C50 22, 54 24, 57 22 C55 19, 52 16, 48 16Z" fill="#92A164" opacity="0.85" />
+            <circle cx="32" cy="16" r="8" fill="#EBB42C" opacity="0.9" />
+            <circle cx="32" cy="16" r="3.4" fill="#4E3219" />
+          </svg>
+          <span class="botanical-divider__line"></span>
         </div>
       </section>
 
-      <section id="next-steps" class="cards">
-        <article class="card">
-          <h2>Customize</h2>
-          <p>
-            Replace the content in <code>index.html</code> and tweak colors or
-            typography in <code>styles.css</code>.
-          </p>
-        </article>
-        <article class="card">
-          <h2>Push Changes</h2>
-          <p>
-            Every push to the <code>main</code> branch triggers an automatic
-            deploy via GitHub Actions.
-          </p>
-        </article>
-        <article class="card">
-          <h2>Share Your Link</h2>
-          <p>
-            Anyone can visit your site at
-            <a href="https://cxypat.github.io/">cxypat.github.io</a>.
-          </p>
-        </article>
+      <!-- ==================== DESIGN JOURNEY: WATERCOLOR BOUQUET & NOTES ==================== -->
+      <section class="editorial" aria-labelledby="editorial-heading">
+        <div class="editorial__grid">
+          <figure class="editorial__art reveal">
+            <div class="editorial__halo" aria-hidden="true"></div>
+            <img
+              src="images/sunflower-bouquet.png"
+              alt="Watercolor illustration of a sunflower and chamomile bouquet tied with cream ribbon"
+              class="editorial__bouquet"
+            />
+            <figcaption class="editorial__caption">
+              sunflowers, daisies &amp; warm light
+            </figcaption>
+          </figure>
+
+          <div class="editorial__content">
+            <p class="eyebrow reveal" id="editorial-eyebrow"></p>
+            <h2 class="editorial__heading reveal" id="editorial-heading"></h2>
+            <p class="editorial__intro reveal" id="editorial-intro"></p>
+            <div class="notes-list" id="notes-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== DESIGN JOURNEY: WARM SUNLIGHT INTERLUDE ==================== -->
+      <section class="sunlight-interlude" aria-label="Transition to the letter">
+        <div class="sunlight-interlude__watermark" aria-hidden="true">
+          <svg viewBox="0 0 240 240" width="240" height="240" fill="none">
+            <g fill="#D89A1B" opacity="0.16">
+              <ellipse cx="120" cy="34" rx="17" ry="34" />
+              <ellipse cx="120" cy="206" rx="17" ry="34" />
+              <ellipse cx="34" cy="120" rx="34" ry="17" />
+              <ellipse cx="206" cy="120" rx="34" ry="17" />
+              <ellipse cx="59" cy="59" rx="16" ry="33" transform="rotate(-45 59 59)" />
+              <ellipse cx="181" cy="181" rx="16" ry="33" transform="rotate(-45 181 181)" />
+              <ellipse cx="181" cy="59" rx="16" ry="33" transform="rotate(45 181 59)" />
+              <ellipse cx="59" cy="181" rx="16" ry="33" transform="rotate(45 59 181)" />
+              <ellipse cx="87" cy="40" rx="13" ry="27" transform="rotate(-22 87 40)" />
+              <ellipse cx="153" cy="200" rx="13" ry="27" transform="rotate(-22 153 200)" />
+              <ellipse cx="153" cy="40" rx="13" ry="27" transform="rotate(22 153 40)" />
+              <ellipse cx="87" cy="200" rx="13" ry="27" transform="rotate(22 87 200)" />
+              <ellipse cx="40" cy="87" rx="27" ry="13" transform="rotate(22 40 87)" />
+              <ellipse cx="200" cy="153" rx="27" ry="13" transform="rotate(22 200 153)" />
+              <ellipse cx="200" cy="87" rx="27" ry="13" transform="rotate(-22 200 87)" />
+              <ellipse cx="40" cy="153" rx="27" ry="13" transform="rotate(-22 40 153)" />
+            </g>
+            <circle cx="120" cy="120" r="34" fill="#9E6B14" opacity="0.16" />
+          </svg>
+        </div>
+
+        <div class="sunlight-interlude__inner reveal">
+          <p class="eyebrow" id="interlude-eyebrow"></p>
+          <p class="sunlight-interlude__text" id="interlude-text"></p>
+        </div>
+      </section>
+
+      <!-- ==================== END OF SCROLL: SEALED ENVELOPE & LETTER ==================== -->
+      <section class="letter-section" id="letter" aria-labelledby="letter-heading">
+        <div class="letter-section__inner">
+          <div class="letter-stage" id="letter-stage">
+            <!-- Closed Wax-Sealed Envelope -->
+            <button
+              type="button"
+              class="envelope"
+              id="envelope-btn"
+              aria-expanded="false"
+              aria-controls="letter-paper"
+            >
+              <span class="envelope__shadow" aria-hidden="true"></span>
+              <span class="envelope__back" aria-hidden="true"></span>
+              <span class="envelope__letter-peek" aria-hidden="true">
+                <span class="envelope__peek-line"></span>
+                <span class="envelope__peek-line envelope__peek-line--short"></span>
+              </span>
+              <span class="envelope__pocket" aria-hidden="true"></span>
+              <span class="envelope__flap" aria-hidden="true"></span>
+              <span class="envelope__label-card">
+                <span class="envelope__to" id="envelope-label">For You</span>
+                <span class="envelope__hint" id="envelope-sublabel">tap the sunflower seal to open</span>
+              </span>
+              <span class="wax-seal" aria-hidden="true">
+                <svg viewBox="0 0 48 48" width="32" height="32" fill="none">
+                  <g fill="#FCE69E">
+                    <ellipse cx="24" cy="9" rx="3" ry="6" />
+                    <ellipse cx="24" cy="39" rx="3" ry="6" />
+                    <ellipse cx="9" cy="24" rx="6" ry="3" />
+                    <ellipse cx="39" cy="24" rx="6" ry="3" />
+                    <ellipse cx="13.5" cy="13.5" rx="2.8" ry="5.6" transform="rotate(-45 13.5 13.5)" />
+                    <ellipse cx="34.5" cy="34.5" rx="2.8" ry="5.6" transform="rotate(-45 34.5 34.5)" />
+                    <ellipse cx="34.5" cy="13.5" rx="2.8" ry="5.6" transform="rotate(45 34.5 13.5)" />
+                    <ellipse cx="13.5" cy="34.5" rx="2.8" ry="5.6" transform="rotate(45 13.5 34.5)" />
+                  </g>
+                  <circle cx="24" cy="24" r="6.5" fill="#7D4C12" />
+                  <circle cx="24" cy="24" r="3.4" fill="#B5751C" opacity="0.65" />
+                </svg>
+              </span>
+            </button>
+
+            <!-- Unfolding Stationery Letter -->
+            <article class="letter-paper" id="letter-paper" hidden>
+              <img
+                src="images/sunflower-stem.png"
+                alt=""
+                class="letter-paper__flora"
+                aria-hidden="true"
+              />
+              <div class="letter-paper__header">
+                <p class="letter-paper__date" id="letter-date"></p>
+                <h2 class="letter-paper__greeting" id="letter-heading"></h2>
+              </div>
+              <div class="letter-paper__body" id="letter-body"></div>
+              <div class="letter-paper__signoff">
+                <p class="letter-paper__closing" id="letter-closing"></p>
+                <p class="letter-paper__signature" id="letter-signature"></p>
+              </div>
+              <p class="letter-paper__ps" id="letter-ps"></p>
+              <div class="letter-paper__footer">
+                <button type="button" class="text-link-btn" id="refold-btn">
+                  Fold letter back into envelope
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Gentle petal celebration layer when opening the letter -->
+        <div class="petal-burst" id="petal-burst" aria-hidden="true"></div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>&copy; <span id="year"></span> cxypat</p>
+      <p>Made with warmth &amp; sunflowers</p>
+      <a href="#top" class="site-footer__top">back to the photos &uarr;</a>
     </footer>
 
+    <!-- ==================== PHOTO LIGHTBOX ==================== -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Photo viewer"
+      hidden
+    >
+      <div class="lightbox__backdrop" data-close-lightbox></div>
+      <div class="lightbox__dialog">
+        <button
+          type="button"
+          class="lightbox__close"
+          data-close-lightbox
+          aria-label="Close photo viewer"
+        >
+          &times;
+        </button>
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--prev"
+          id="lightbox-prev"
+          aria-label="Previous photo"
+        >
+          &lsaquo;
+        </button>
+        <figure class="lightbox__frame">
+          <img id="lightbox-img" src="" alt="" />
+          <figcaption class="lightbox__caption-wrap">
+            <span class="lightbox__caption" id="lightbox-caption"></span>
+            <span class="lightbox__date" id="lightbox-date"></span>
+          </figcaption>
+        </figure>
+        <button
+          type="button"
+          class="lightbox__nav lightbox__nav--next"
+          id="lightbox-next"
+          aria-label="Next photo"
+        >
+          &rsaquo;
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== DISCREET EDIT STUDIO DRAWER ==================== -->
+    <div class="editor-overlay" id="editor-overlay" hidden></div>
+    <aside
+      class="editor-drawer"
+      id="editor-drawer"
+      aria-label="Gift Editor Studio"
+      hidden
+    >
+      <div class="editor-drawer__header">
+        <div>
+          <p class="editor-drawer__eyebrow">Customize your gift</p>
+          <h2 class="editor-drawer__title">Edit Studio</h2>
+        </div>
+        <button
+          type="button"
+          class="editor-close"
+          id="editor-close-btn"
+          aria-label="Close editor"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="editor-tabs" role="tablist">
+        <button
+          type="button"
+          class="editor-tab is-active"
+          data-tab="photos"
+          role="tab"
+          aria-selected="true"
+        >
+          Photos
+        </button>
+        <button
+          type="button"
+          class="editor-tab"
+          data-tab="text"
+          role="tab"
+          aria-selected="false"
+        >
+          Title &amp; Letter
+        </button>
+      </div>
+
+      <div class="editor-drawer__body">
+        <p class="editor-notice">
+          Changes save right away on this device so you can preview them. To make
+          edits live for everyone you send the link to, click
+          <strong>Download config.js</strong> below and update your GitHub repo.
+        </p>
+
+        <!-- Photos Tab -->
+        <div class="editor-panel is-active" data-panel="photos">
+          <div id="editor-photos-list" class="editor-photos-list"></div>
+          <button type="button" class="editor-btn editor-btn--add" id="add-photo-btn">
+            + Add another photo
+          </button>
+        </div>
+
+        <!-- Text & Letter Tab -->
+        <div class="editor-panel" data-panel="text" hidden>
+          <label class="editor-field">
+            <span>Top eyebrow</span>
+            <input type="text" id="input-hero-eyebrow" />
+          </label>
+          <label class="editor-field">
+            <span>Main title</span>
+            <input type="text" id="input-hero-title" />
+          </label>
+          <label class="editor-field">
+            <span>Subtitle</span>
+            <textarea id="input-hero-subtitle" rows="3"></textarea>
+          </label>
+
+          <hr class="editor-sep" />
+
+          <label class="editor-field">
+            <span>Envelope label</span>
+            <input type="text" id="input-envelope-label" />
+          </label>
+          <label class="editor-field">
+            <span>Letter date line</span>
+            <input type="text" id="input-letter-date" />
+          </label>
+          <label class="editor-field">
+            <span>Greeting</span>
+            <input type="text" id="input-letter-greeting" />
+          </label>
+          <label class="editor-field">
+            <span>Letter paragraphs (separate with a blank line)</span>
+            <textarea id="input-letter-paragraphs" rows="8"></textarea>
+          </label>
+          <label class="editor-field">
+            <span>Closing line</span>
+            <input type="text" id="input-letter-closing" />
+          </label>
+          <label class="editor-field">
+            <span>Signature</span>
+            <input type="text" id="input-letter-signature" />
+          </label>
+          <label class="editor-field">
+            <span>Postscript (P.S.)</span>
+            <textarea id="input-letter-ps" rows="2"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="editor-drawer__footer">
+        <div class="editor-footer-row">
+          <button type="button" class="editor-btn editor-btn--primary" id="download-config-btn">
+            Download config.js
+          </button>
+          <button type="button" class="editor-btn editor-btn--secondary" id="copy-config-btn">
+            Copy config.js
+          </button>
+        </div>
+        <button type="button" class="editor-reset-link" id="reset-defaults-btn">
+          Reset local edits to default
+        </button>
+        <p class="editor-toast" id="editor-toast" role="status" aria-live="polite"></p>
+      </div>
+    </aside>
+
+    <script src="config.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

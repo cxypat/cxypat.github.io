@@ -164,7 +164,10 @@ window.GIFT_CONFIG = {
     "date": "Written with a full heart",
     "greeting": "Dear Aya,",
     "paragraphs": [
-      "Good Evening Baby!\nI just wanted to greet you a Happy New Year!\nand I realized that why not make it special by making a collection of our memories that we made together, and to think na it's been a year that we have been making such good, fun and happy moments, it just makes me so appreciative baby and so baby thank you, thank you for this year, thank you for how happy you make me and thank you for being a sunshine in my life! I hope that this next year brings us a new set of loveable moments together, something to remember fondly, and I hope that it brings us joy and success. Thank you again baby!"
+      "Good Evening Baby!",
+      "I just wanted to greet you a Happy New Year! and I realized that why not make it special by making a collection of our memories that we made together, and to think na it's been a year that we have been making such good, fun and happy moments, it just makes me so appreciative baby and so baby thank you, thank you for this year, thank you for how happy you make me and thank you for being a sunshine in my life!",
+      "I hope that this next year brings us a new set of loveable moments together, something to remember fondly, and I hope that it brings us joy and success.",
+      "Thank you baby for this year and the next, and Happy New Year Again!"
     ],
     "closing": "Always here for you,",
     "signature": "Gelo (baby mo hehe)",
